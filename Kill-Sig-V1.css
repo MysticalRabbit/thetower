@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Arimo:wght@400&display=swap");
 
 @font-face {
-  font-family: "Kilian Zapfino";
+  font-family: "Killian Zapfino";
   src: url("https://mysticalrabbit.github.io/thetower/zapfino.woff2") format("woff2"),
        local("Zapfino");
   font-weight: 400;
@@ -11,19 +11,19 @@
   line-gap-override: 0%;
 }
 
-@property --kilian-sweep-progress {
+@property --killian-sweep-progress {
   syntax: "<number>";
   inherits: true;
   initial-value: 0;
 }
 
-.kilian-signature {
-  --kilian-sweep-progress: 0;
-  --kilian-bar-width: 20px;
-  --kilian-blend-phase: .12;
-  --kilian-tint-progress: clamp(
+.killian-signature {
+  --killian-sweep-progress: 0;
+  --killian-bar-width: 20px;
+  --killian-blend-phase: .12;
+  --killian-tint-progress: clamp(
     0,
-    (var(--kilian-sweep-progress) - var(--kilian-blend-phase)) / (1 - var(--kilian-blend-phase)),
+    (var(--killian-sweep-progress) - var(--killian-blend-phase)) / (1 - var(--killian-blend-phase)),
     1
   );
   position: relative;
@@ -37,43 +37,43 @@
   background: #000;
   color: #fff;
   font: 400 8px/10px Arimo, Arial, sans-serif;
-  transition: --kilian-sweep-progress 720ms cubic-bezier(.58, .08, .27, 1);
+  transition: --killian-sweep-progress 720ms cubic-bezier(.58, .08, .27, 1);
 }
 
-.kilian-signature:is(:hover, :focus-visible) {
-  --kilian-sweep-progress: 1;
+.killian-signature:is(:hover, :focus-visible) {
+  --killian-sweep-progress: 1;
 }
 
-.kilian-signature:focus-visible {
+.killian-signature:focus-visible {
   outline: 1px solid currentColor;
   outline-offset: 3px;
 }
 
-.kilian-signature::before,
-.kilian-signature::after {
+.killian-signature::before,
+.killian-signature::after {
   content: "";
   position: absolute;
   z-index: 1;
   pointer-events: none;
 }
 
-.kilian-signature::before {
+.killian-signature::before {
   inset: 0;
   background: #cb0505;
   mix-blend-mode: multiply;
-  clip-path: inset(0 calc((100% - var(--kilian-bar-width)) * (1 - var(--kilian-tint-progress))) 0 0);
+  clip-path: inset(0 calc((100% - var(--killian-bar-width)) * (1 - var(--killian-tint-progress))) 0 0);
 }
 
-.kilian-signature::after {
+.killian-signature::after {
   z-index: 2;
   inset: 0 auto 0 0;
-  width: var(--kilian-bar-width);
+  width: var(--killian-bar-width);
   background: #660102;
-  opacity: clamp(0, 1 - var(--kilian-sweep-progress) / var(--kilian-blend-phase), 1);
+  opacity: clamp(0, 1 - var(--killian-sweep-progress) / var(--killian-blend-phase), 1);
 }
 
-.kilian-signature .kilian-portrait,
-.kilian-signature .kilian-axe {
+.killian-signature .killian-portrait,
+.killian-signature .killian-axe {
   position: absolute;
   inset: 0;
   display: block;
@@ -84,7 +84,7 @@
   pointer-events: none;
 }
 
-.kilian-signature .kilian-reveal {
+.killian-signature .killian-reveal {
   position: absolute;
   z-index: 3;
   inset: 0;
@@ -93,31 +93,31 @@
   transition: visibility 0s linear 240ms;
 }
 
-.kilian-signature:is(:hover, :focus-visible) .kilian-reveal {
+.killian-signature:is(:hover, :focus-visible) .killian-reveal {
   visibility: visible;
   transition-delay: 0s;
 }
 
-.kilian-signature .kilian-reveal > * {
+.killian-signature .killian-reveal > * {
   opacity: 0;
   transition: opacity 220ms ease, transform 240ms ease;
 }
 
-.kilian-signature:is(:hover, :focus-visible) .kilian-reveal > * {
-  --kilian-line-offset: 0px;
-  --kilian-wild-scale: 1;
+.killian-signature:is(:hover, :focus-visible) .killian-reveal > * {
+  --killian-line-offset: 0px;
+  --killian-wild-scale: 1;
   opacity: 1;
   transition:
-    opacity var(--kilian-reveal-duration, 320ms) ease var(--kilian-entrance),
-    transform var(--kilian-reveal-duration, 320ms) cubic-bezier(.2, .65, .25, 1) var(--kilian-entrance);
+    opacity var(--killian-reveal-duration, 320ms) ease var(--killian-entrance),
+    transform var(--killian-reveal-duration, 320ms) cubic-bezier(.2, .65, .25, 1) var(--killian-entrance);
 }
 
-.kilian-signature .kilian-axe {
-  --kilian-entrance: 220ms;
+.killian-signature .killian-axe {
+  --killian-entrance: 220ms;
 }
 
-.kilian-signature .kilian-line,
-.kilian-signature .kilian-wild {
+.killian-signature .killian-line,
+.killian-signature .killian-wild {
   position: absolute;
   left: 50%;
   margin: 0;
@@ -126,37 +126,37 @@
   user-select: text;
 }
 
-.kilian-signature .kilian-line {
-  transform: translate(-50%, var(--kilian-line-offset, var(--kilian-line-start)));
+.killian-signature .killian-line {
+  transform: translate(-50%, var(--killian-line-offset, var(--killian-line-start)));
   font: inherit;
   letter-spacing: 3.9px;
   text-indent: 3.9px;
   text-transform: uppercase;
 }
 
-.kilian-signature .kilian-line-top {
-  --kilian-line-start: -10px;
-  --kilian-entrance: 290ms;
+.killian-signature .killian-line-top {
+  --killian-line-start: -10px;
+  --killian-entrance: 290ms;
   top: 38px;
   width: 81px;
 }
 
-.kilian-signature .kilian-line-bottom {
-  --kilian-line-start: 10px;
-  --kilian-entrance: 330ms;
+.killian-signature .killian-line-bottom {
+  --killian-line-start: 10px;
+  --killian-entrance: 330ms;
   top: 148px;
   width: 123px;
 }
 
-.kilian-signature .kilian-reveal .kilian-wild {
-  --kilian-entrance: 370ms;
-  --kilian-reveal-duration: 380ms;
+.killian-signature .killian-reveal .killian-wild {
+  --killian-entrance: 370ms;
+  --killian-reveal-duration: 380ms;
   top: 97px;
   left: 105px;
-  transform: translateX(-50%) skewY(-10deg) scale(.65, .92) scale(var(--kilian-wild-scale, .79));
+  transform: translateX(-50%) skewY(-10deg) scale(.65, .92) scale(var(--killian-wild-scale, .79));
   transform-origin: 50% 30%;
   color: #fff;
-  font-family: "Kilian Zapfino", Zapfino, cursive !important;
+  font-family: "Killian Zapfino", Zapfino, cursive !important;
   font-size: 34px !important;
   font-style: normal !important;
   font-weight: 400 !important;
@@ -167,11 +167,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kilian-signature,
-  .kilian-signature .kilian-reveal,
-  .kilian-signature:is(:hover, :focus-visible) .kilian-reveal,
-  .kilian-signature .kilian-reveal > *,
-  .kilian-signature:is(:hover, :focus-visible) .kilian-reveal > * {
+  .killian-signature,
+  .killian-signature .killian-reveal,
+  .killian-signature:is(:hover, :focus-visible) .killian-reveal,
+  .killian-signature .killian-reveal > *,
+  .killian-signature:is(:hover, :focus-visible) .killian-reveal > * {
     transition: none;
   }
 }
