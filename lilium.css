@@ -1,0 +1,477 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono&family=Host+Grotesk&family=Kalnia:wght@600&display=swap");
+
+.lilium {
+  --lilium-background: url("assets/cabecera.png");
+  --lilium-paper: #121211;
+  --lilium-ink: #c1bcb3;
+  --lilium-ivory: #eee3cf;
+  --lilium-gold: #b6a075;
+  --lilium-rule: #3a3225;
+  --lilium-serif: "Kalnia", Georgia, serif;
+  --lilium-mono: "DM Mono", monospace;
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 754px;
+  margin: 0 auto;
+  border: 1px solid #252423;
+  background: var(--lilium-paper);
+  color: var(--lilium-ink);
+  text-align: left;
+  font: 16px/1.6 "Host Grotesk", sans-serif;
+  color-scheme: dark;
+}
+
+.lilium *, .lilium *::before, .lilium *::after {
+  box-sizing: border-box;
+}
+
+.lilium-masthead {
+  border-bottom: 1px solid var(--lilium-rule);
+}
+
+.lilium-cover {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: 294px;
+  padding: clamp(24px, 6cqw, 46px);
+  background:
+    linear-gradient(90deg, #10100fd9 0%, #10100f60 46%, transparent 76%),
+    linear-gradient(0deg, #10100f 0%, transparent 43%),
+    var(--lilium-background) center / cover no-repeat,
+    #171612;
+}
+
+.lilium-cover::after {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #b6a0754f;
+  pointer-events: none;
+  content: "";
+}
+
+.lilium-heading {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+}
+
+.lilium-kicker {
+  color: var(--lilium-gold);
+  font: 400 .69rem/1.4 var(--lilium-mono);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.lilium-title {
+  margin: .035em 0 .11em;
+  color: var(--lilium-ivory);
+  font: 600 clamp(2.5rem, 11.6cqw, 5.55rem)/1 var(--lilium-serif);
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+}
+
+.lilium-heading p {
+  max-width: 235px;
+  margin: 0;
+  color: var(--lilium-ivory);
+  font-size: .94rem;
+  line-height: 1.4;
+}
+
+.lilium-soundtrack {
+  padding: 12px clamp(24px, 6cqw, 46px);
+  border-top: 1px solid var(--lilium-rule);
+  background: linear-gradient(90deg, #151411, #201b15 50%, #151411);
+}
+
+.lilium-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lilium-ivory);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lilium-track:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.lilium-track-label {
+  display: block;
+  font-size: .85rem;
+}
+
+.lilium-play {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  border: 1px solid var(--lilium-gold);
+  border-radius: 50%;
+  background: #282116;
+  box-shadow: inset 0 0 0 3px #17140f;
+  color: var(--lilium-ivory);
+}
+
+.lilium-play::before {
+  margin-left: 3px;
+  border-block: 6px solid transparent;
+  border-left: 9px solid currentColor;
+  content: "";
+}
+
+.lilium-track:not(:disabled):is(:hover, :focus-visible) .lilium-play {
+  background: var(--lilium-gold);
+  color: #141412;
+}
+
+.lilium-track:focus-visible {
+  outline: 1px solid var(--lilium-gold);
+  outline-offset: 4px;
+}
+
+.lilium-track[aria-pressed="true"] .lilium-play::before {
+  width: 10px;
+  height: 12px;
+  margin-left: 0;
+  border-block: 0;
+  border-inline: 3px solid currentColor;
+}
+
+.lilium-soundtrack audio {
+  display: none;
+}
+
+.lilium-soundtrack audio[src]:not([src=""], [hidden]) {
+  display: block;
+  width: min(100%, 320px);
+  height: 36px;
+  margin: 10px auto 0;
+}
+
+.lilium-soundtrack:has(audio[src]:not([src=""], [hidden])) .lilium-track {
+  display: none;
+}
+
+.lilium-section {
+  padding: clamp(26px, 5.3cqw, 40px) clamp(24px, 6cqw, 46px);
+}
+
+.lilium-section + .lilium-section {
+  border-top: 1px solid var(--lilium-rule);
+}
+
+.lilium-section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: var(--lilium-ivory);
+  font: 600 clamp(1.45rem, 4.2cqw, 1.85rem)/1.2 var(--lilium-serif);
+  letter-spacing: -.025em;
+}
+
+.lilium-section-title::before {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border: 1px solid var(--lilium-gold);
+  transform: rotate(45deg);
+  content: "";
+}
+
+.lilium-copy p {
+  max-width: 62ch;
+  margin: 0;
+}
+
+.lilium-copy p + p {
+  margin-top: 12px;
+}
+
+.lilium-roster {
+  background: radial-gradient(ellipse at 50% 33%, #27221a 0%, #161511 48%, var(--lilium-paper) 80%);
+}
+
+.lilium-roster-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 12px;
+  row-gap: 7px;
+  margin-bottom: 22px;
+}
+
+.lilium-roster-heading .lilium-section-title {
+  margin: 0;
+}
+
+.lilium-occupied {
+  --lilium-card-gap: clamp(10px, 4cqw, 28px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--lilium-card-gap);
+}
+
+.lilium-member {
+  flex: 0 1 calc((100% - var(--lilium-card-gap)) / 2);
+  min-width: 0;
+  max-width: 204px;
+}
+
+.lilium-card {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2 / 3;
+  outline: 1px solid #b6a0753d;
+  background: #141412;
+}
+
+.lilium-card > img, .lilium-character summary img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lilium-character summary {
+  position: absolute;
+  inset: 0;
+  display: block;
+  list-style: none;
+  cursor: pointer;
+}
+
+.lilium-character summary::-webkit-details-marker {
+  display: none;
+}
+
+.lilium-character summary::after {
+  position: absolute;
+  z-index: 1;
+  right: 7px;
+  bottom: 7px;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 1px solid var(--lilium-gold);
+  border-radius: 50%;
+  background: #15130f;
+  color: var(--lilium-ivory);
+  font: 400 .85rem/1 var(--lilium-mono);
+  content: "+";
+}
+
+.lilium-character[open] summary::after {
+  content: "−";
+}
+
+.lilium-character summary:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--lilium-gold);
+  outline-offset: -2px;
+}
+
+.lilium-card-info {
+  position: absolute;
+  inset: 9px 9px 36px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lilium-gold) transparent;
+  padding: clamp(8px, 2cqw, 15px);
+  border: 1px solid #b6a07590;
+  background: #171410f5;
+  color: var(--lilium-ink);
+  text-align: left;
+  font-size: clamp(.72rem, 2.4cqw, .88rem);
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.lilium-character[open] .lilium-card-info {
+  pointer-events: auto;
+}
+
+.lilium-card-info p {
+  margin: 8px 0 0;
+}
+
+.lilium-card-info :is(.lilium-kicker, .lilium-demon) {
+  text-align: center;
+}
+
+.lilium-card-info strong {
+  color: var(--lilium-ivory);
+}
+
+.lilium-card-info:focus-visible {
+  outline: 1px solid var(--lilium-gold);
+  outline-offset: -2px;
+}
+
+.lilium-demon {
+  margin: 4px 0 10px;
+  color: var(--lilium-ivory);
+  font: 600 clamp(.9rem, 2.9cqw, 1.2rem)/1.2 var(--lilium-serif);
+}
+
+@media (hover: hover) {
+  .lilium-character:hover::details-content {
+    content-visibility: visible;
+  }
+
+  .lilium-character:hover .lilium-card-info {
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lilium-character, .lilium-blank {
+    transition: box-shadow 320ms ease, outline-color 320ms ease;
+  }
+
+  .lilium-character summary img {
+    transition: transform 420ms ease, filter 320ms ease;
+  }
+
+  .lilium-character[open] .lilium-card-info {
+    animation: lilium-reveal 360ms cubic-bezier(.2,.7,.25,1) both;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lilium-character:hover, .lilium-blank:hover {
+    outline-color: var(--lilium-gold);
+    box-shadow: 0 0 18px #b6a07535;
+  }
+
+  .lilium-character:hover summary img {
+    transform: scale(1.055);
+    filter: brightness(.68);
+  }
+
+  .lilium-character:hover:not([open]) .lilium-card-info {
+    animation: lilium-reveal 360ms cubic-bezier(.2,.7,.25,1) both;
+  }
+}
+
+@keyframes lilium-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(11px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lilium-member-name {
+  padding-top: 9px;
+  color: var(--lilium-ivory);
+  text-align: center;
+  font-size: .93rem;
+}
+
+.lilium-open {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(9px, 1.9cqw, 14px);
+  margin: 24px auto 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--lilium-rule);
+}
+
+.lilium-open:not(:has(.lilium-blank)) {
+  display: none;
+}
+
+.lilium-blank {
+  display: grid;
+  flex: 0 1 calc((100% - 56px) / 5);
+  min-width: 76px;
+  max-width: 105px;
+  place-items: center;
+}
+
+.lilium-blank > div {
+  position: relative;
+  padding: 10px 0;
+  color: var(--lilium-ivory);
+  text-align: center;
+}
+
+.lilium-blank .lilium-kicker {
+  display: block;
+  margin-bottom: 4px;
+  font-size: clamp(.5rem, 1.25cqw, .62rem);
+  letter-spacing: .07em;
+}
+
+.lilium-blank strong {
+  display: block;
+  font: 600 clamp(.66rem, 1.8cqw, .88rem)/1.15 var(--lilium-serif);
+}
+
+.lilium-blank > div::before, .lilium-blank > div::after {
+  position: absolute;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  background: var(--lilium-gold);
+  transform: rotate(45deg);
+  content: "";
+}
+
+.lilium-blank > div::before { top: 0; }
+.lilium-blank > div::after { bottom: 0; }
+
+.lilium-requirements dl {
+  margin: 0;
+}
+
+.lilium-requirements dt {
+  color: var(--lilium-ivory);
+  font-weight: 600;
+}
+
+.lilium-requirements dd {
+  margin: 5px 0 0;
+}
+
+.lilium-requirements dd + dt {
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid var(--lilium-rule);
+}
+
+@container (max-width: 470px) {
+  .lilium-cover {
+    min-height: 252px;
+    background-position: center, center, 59% center, center;
+  }
+
+  .lilium-blank {
+    flex-basis: calc((100% - 20px) / 3);
+    min-width: 0;
+  }
+}
