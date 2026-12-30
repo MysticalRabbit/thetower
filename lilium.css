@@ -1,7 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Mono&family=Host+Grotesk&family=Kalnia:wght@600&display=swap");
 
 .lilium {
-  --lilium-background: url("assets/cabecera.png");
   --lilium-paper: #121211;
   --lilium-ink: #c1bcb3;
   --lilium-ivory: #eee3cf;
@@ -39,7 +38,7 @@
   background:
     linear-gradient(90deg, #10100fd9 0%, #10100f60 46%, transparent 76%),
     linear-gradient(0deg, #10100f 0%, transparent 43%),
-    var(--lilium-background) center / cover no-repeat,
+    var(--lilium-background, none) center / cover no-repeat,
     #171612;
 }
 
