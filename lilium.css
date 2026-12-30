@@ -139,6 +139,82 @@
   display: none;
 }
 
+@supports selector(audio::-webkit-media-controls-play-button) {
+  .lilium-soundtrack:has(audio[src]:not([src=""])) {
+    display: grid;
+    grid-template-columns: 44px auto;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    overflow: hidden;
+  }
+
+  .lilium-soundtrack:has(audio[src]:not([src=""]))::before {
+    grid-area: 1 / 1;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--lilium-gold);
+    border-radius: 50%;
+    background: #282116;
+    box-shadow: inset 0 0 0 3px #17140f;
+    content: "";
+  }
+
+  .lilium-soundtrack:has(audio[src]:not([src=""])) .lilium-track {
+    display: block;
+    grid-area: 1 / 2;
+  }
+
+  .lilium-soundtrack:has(audio[src]:not([src=""])) .lilium-play,
+  .lilium-soundtrack:has(audio[src]:not([src=""])) .lilium-track-label {
+    display: none;
+  }
+
+  .lilium-soundtrack audio[src]:not([src=""]) {
+    position: relative;
+    z-index: 1;
+    grid-area: 1 / 1;
+    /* A narrow native player switches to its overflow menu in Chromium. */
+    width: 320px;
+    max-width: none;
+    height: 44px;
+    margin: 0;
+    clip-path: circle(22px at 22px 50%);
+  }
+
+  .lilium-soundtrack audio::-webkit-media-controls-enclosure {
+    background: transparent;
+  }
+
+  .lilium-soundtrack audio::-webkit-media-controls-panel {
+    justify-content: flex-start;
+    min-width: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  .lilium-soundtrack audio::-webkit-media-controls-play-button {
+    display: flex;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+  }
+
+  .lilium-soundtrack audio::-webkit-media-controls-current-time-display,
+  .lilium-soundtrack audio::-webkit-media-controls-time-remaining-display,
+  .lilium-soundtrack audio::-webkit-media-controls-timeline,
+  .lilium-soundtrack audio::-webkit-media-controls-mute-button,
+  .lilium-soundtrack audio::-webkit-media-controls-volume-slider {
+    display: none;
+  }
+
+  .lilium-soundtrack:has(audio:focus-visible)::before {
+    outline: 1px solid var(--lilium-gold);
+    outline-offset: 3px;
+  }
+}
+
 .lilium-section {
   padding: clamp(26px, 5.3cqw, 40px) clamp(24px, 6cqw, 46px);
 }
@@ -376,8 +452,9 @@
   letter-spacing: .07em;
 }
 
-.lilium-blank strong {
+.lilium .lilium-blank strong {
   display: block;
+  color: var(--lilium-ivory);
   font: 600 clamp(.66rem, 1.8cqw, .88rem)/1.15 var(--lilium-serif);
 }
 
