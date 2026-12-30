@@ -72,7 +72,7 @@
   text-transform: uppercase;
 }
 
-.lilium-heading p {
+.lilium-heading .lilium-subtitle {
   max-width: 235px;
   margin: 0;
   color: var(--lilium-ivory);
@@ -94,18 +94,9 @@
   width: fit-content;
   max-width: 100%;
   margin: 0 auto;
-  padding: 0;
-  border: 0;
-  background: none;
   color: var(--lilium-ivory);
   font: inherit;
   text-align: left;
-  cursor: pointer;
-}
-
-.lilium-track:disabled {
-  opacity: 1;
-  cursor: default;
 }
 
 .lilium-track-label {
@@ -133,36 +124,18 @@
   content: "";
 }
 
-.lilium-track:not(:disabled):is(:hover, :focus-visible) .lilium-play {
-  background: var(--lilium-gold);
-  color: #141412;
-}
-
-.lilium-track:focus-visible {
-  outline: 1px solid var(--lilium-gold);
-  outline-offset: 4px;
-}
-
-.lilium-track[aria-pressed="true"] .lilium-play::before {
-  width: 10px;
-  height: 12px;
-  margin-left: 0;
-  border-block: 0;
-  border-inline: 3px solid currentColor;
-}
-
 .lilium-soundtrack audio {
   display: none;
 }
 
-.lilium-soundtrack audio[src]:not([src=""], [hidden]) {
+.lilium-soundtrack audio[src]:not([src=""]) {
   display: block;
   width: min(100%, 320px);
   height: 36px;
   margin: 10px auto 0;
 }
 
-.lilium-soundtrack:has(audio[src]:not([src=""], [hidden])) .lilium-track {
+.lilium-soundtrack:has(audio[src]:not([src=""])) .lilium-track {
   display: none;
 }
 
@@ -193,13 +166,17 @@
   content: "";
 }
 
-.lilium-copy p {
+.lilium-copy .lilium-text {
   max-width: 62ch;
   margin: 0;
 }
 
-.lilium-copy p + p {
-  margin-top: 12px;
+.lilium .lilium-text {
+  white-space: pre-line;
+}
+
+.lilium .lilium-text:has(br) {
+  white-space: normal;
 }
 
 .lilium-roster {
@@ -242,7 +219,7 @@
   background: #141412;
 }
 
-.lilium-card > img, .lilium-character summary img {
+.lilium-card > img {
   position: absolute;
   inset: 0;
   display: block;
@@ -251,19 +228,11 @@
   object-fit: contain;
 }
 
-.lilium-character summary {
-  position: absolute;
-  inset: 0;
-  display: block;
-  list-style: none;
+.lilium-character {
   cursor: pointer;
 }
 
-.lilium-character summary::-webkit-details-marker {
-  display: none;
-}
-
-.lilium-character summary::after {
+.lilium-character::after {
   position: absolute;
   z-index: 1;
   right: 7px;
@@ -277,22 +246,21 @@
   background: #15130f;
   color: var(--lilium-ivory);
   font: 400 .85rem/1 var(--lilium-mono);
+  pointer-events: none;
   content: "+";
 }
 
-.lilium-character[open] summary::after {
-  content: "−";
+.lilium-character:is(:hover, :focus-within)::after {
+  opacity: 0;
 }
 
-.lilium-character summary:focus-visible {
-  z-index: 1;
-  outline: 2px solid var(--lilium-gold);
-  outline-offset: -2px;
+.lilium-character:focus-visible {
+  outline-color: var(--lilium-gold);
 }
 
 .lilium-card-info {
   position: absolute;
-  inset: 9px 9px 36px;
+  inset: 9px;
   overflow: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--lilium-gold) transparent;
@@ -303,15 +271,16 @@
   text-align: left;
   font-size: clamp(.72rem, 2.4cqw, .88rem);
   line-height: 1.4;
+  cursor: auto;
+  visibility: hidden;
+  opacity: 0;
   pointer-events: none;
 }
 
-.lilium-character[open] .lilium-card-info {
+.lilium-character:is(:hover, :focus-within) .lilium-card-info {
+  visibility: visible;
+  opacity: 1;
   pointer-events: auto;
-}
-
-.lilium-card-info p {
-  margin: 8px 0 0;
 }
 
 .lilium-card-info :is(.lilium-kicker, .lilium-demon) {
@@ -333,27 +302,22 @@
   font: 600 clamp(.9rem, 2.9cqw, 1.2rem)/1.2 var(--lilium-serif);
 }
 
-@media (hover: hover) {
-  .lilium-character:hover::details-content {
-    content-visibility: visible;
-  }
-
-  .lilium-character:hover .lilium-card-info {
-    pointer-events: auto;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .lilium-character, .lilium-blank {
     transition: box-shadow 320ms ease, outline-color 320ms ease;
   }
 
-  .lilium-character summary img {
+  .lilium-character > img {
     transition: transform 420ms ease, filter 320ms ease;
   }
 
-  .lilium-character[open] .lilium-card-info {
-    animation: lilium-reveal 360ms cubic-bezier(.2,.7,.25,1) both;
+  .lilium-card-info {
+    transform: translateY(8px);
+    transition: opacity 320ms ease, transform 360ms ease, visibility 320ms;
+  }
+
+  .lilium-character:is(:hover, :focus-within) .lilium-card-info {
+    transform: none;
   }
 }
 
@@ -363,24 +327,9 @@
     box-shadow: 0 0 18px #b6a07535;
   }
 
-  .lilium-character:hover summary img {
+  .lilium-character:hover > img {
     transform: scale(1.055);
     filter: brightness(.68);
-  }
-
-  .lilium-character:hover:not([open]) .lilium-card-info {
-    animation: lilium-reveal 360ms cubic-bezier(.2,.7,.25,1) both;
-  }
-}
-
-@keyframes lilium-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(11px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -445,20 +394,16 @@
 .lilium-blank > div::before { top: 0; }
 .lilium-blank > div::after { bottom: 0; }
 
-.lilium-requirements dl {
-  margin: 0;
-}
-
-.lilium-requirements dt {
+.lilium-question {
   color: var(--lilium-ivory);
   font-weight: 600;
 }
 
-.lilium-requirements dd {
+.lilium-answer {
   margin: 5px 0 0;
 }
 
-.lilium-requirements dd + dt {
+.lilium-qa + .lilium-qa {
   margin-top: 16px;
   padding-top: 13px;
   border-top: 1px solid var(--lilium-rule);
